@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h2>FocusBoard</h2>
+
+        <nav>
+          <a href="#" class="sidebar-link active-link" data-page="dashboardPage"
+            >Dashboard</a
+          >
+          <a href="#" class="sidebar-link" data-page="tasksPage">Tasks</a>
+          <a href="#" class="sidebar-link" data-page="calendarPage">Calendar</a>
+          <a href="#" class="sidebar-link" data-page="settingsPage">Settings</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <!-- Dashboard Page -->
+        <section id="dashboardPage" class="page active-page">
+          <header class="header">
+            <div>
+              <h1>Dashboard</h1>
+              <p>Track your tasks and stay productive.</p>
+            </div>
+
+            <button class="add-btn">+ Add Task</button>
+          </header>
+
+          <div class="mini-stats">
+            <div class="mini-card total-mini">
+              <div class="mini-card-top">
+                <h3>Total Tasks</h3>
+                <span>📋</span>
+              </div>
+              <p id="totalTasks">0</p>
+            </div>
+
+            <div class="mini-card completed-mini">
+              <div class="mini-card-top">
+                <h3>Completed</h3>
+                <span>✓</span>
+              </div>
+              <p id="completedTasks">0</p>
+            </div>
+
+            <div class="mini-card pending-mini">
+              <div class="mini-card-top">
+                <h3>Pending</h3>
+                <span>⏱</span>
+              </div>
+              <p id="pendingTasks">0</p>
+            </div>
+
+            <div class="mini-card overdue-mini">
+              <div class="mini-card-top">
+                <h3>Overdue</h3>
+                <span>!</span>
+              </div>
+              <p id="overdueTasks">0</p>
+            </div>
+
+            <div class="mini-card rate-mini">
+              <div class="mini-card-top">
+                <h3>Completion Rate</h3>
+                <span>📈</span>
+              </div>
+              <p id="completionRate">0%</p>
+            </div>
+          </div>
+          <div class="dashboard-today-section">
+            <div class="dashboard-section-header">
+              <h2>Today's Tasks</h2>
+            </div>
+
+            <div id="todayTasksList" class="dashboard-tasks-list"></div>
+          </div>
+        </section>
+
+        <!-- Tasks Page -->
+        <section id="tasksPage" class="page">
+          <section class="tasks-section">
+            <div class="tasks-top">
+              <div class="tasks-controls">
+                <h2>Today’s Tasks</h2>
+
+                <div class="filters">
+                  <button class="filter-btn active" data-filter="all">
+                    All
+                  </button>
+                  <button class="filter-btn" data-filter="pending">
+                    Pending
+                  </button>
+                  <button class="filter-btn" data-filter="completed">
+                    Completed
+                  </button>
+                </div>
+
+                <div class="sort-buttons">
+                  <button class="sort-btn" data-sort="priority">
+                    Priority
+                  </button>
+                  <button class="sort-btn" data-sort="date">Due Date</button>
+                  <button class="sort-btn" data-sort="overdue">Overdue</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+              />
+            </div>
+
+            <div class="task-input">
+              <div class="input-wrapper">
+                <span class="input-icon">📄</span>
+                <input
+                  type="text"
+                  id="taskInput"
+                  placeholder="Enter a new task..."
+                />
+              </div>
+
+              <input type="date" id="dueDateInput" />
+
+              <select id="priorityInput">
+                <option value="high">🚩 High</option>
+                <option value="medium">🟡 Medium</option>
+                <option value="low">🟢 Low</option>
+              </select>
+
+              <button id="addTaskBtn">Add</button>
+            </div>
+
+            <div class="task-list" id="taskList">
+              <p class="empty-message">No tasks yet.</p>
+            </div>
+
+            <div class="bottom-bar">
+              <p class="tasks-count">
+                📋 <span id="tasksCounter">0</span> tasks total
+              </p>
+
+              <div class="priority-legend">
+                <span class="legend-item high">🚩 High</span>
+                <span class="legend-item medium">🟡 Medium</span>
+                <span class="legend-item low">🟢 Low</span>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Calendar Page -->
+        <section id="calendarPage" class="page">
+          <div class="calendar-header">
+            <h1 id="calendarTitle">Calendar</h1>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <!-- Settings Page -->
+        <section id="settingsPage" class="page">
+          <h1>Settings</h1>
+
+          <div class="settings-card">
+            <div>
+              <h2>Clear All Tasks</h2>
+              <p>Delete all tasks permanently from this device.</p>
+            </div>
+
+            <button id="clearTasksBtn">Clear Tasks</button>
+          </div>
+
+          <div class="settings-card">
+            <div>
+              <h2>Export Tasks</h2>
+              <p>Download all your tasks as a JSON file.</p>
+            </div>
+
+            <button id="exportTasksBtn">Export</button>
+          </div>
+
+          <div class="settings-card">
+            <div>
+              <h2>App Info</h2>
+              <p>FocusBoard v1.0</p>
+              <p>Built with HTML, CSS, and JavaScript.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
